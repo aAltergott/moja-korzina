@@ -1,4 +1,4 @@
-const CACHE='my-basket-v21';
+const CACHE='my-basket-v22';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install',e=>{
