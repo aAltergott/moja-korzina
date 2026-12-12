@@ -154,6 +154,7 @@ input, textarea{
   <div class="brand">
     <h1>🛒 Einkaufsliste</h1>
     <button id="toggleHistory" class="lockButton" aria-label="Eingekaufte anzeigen" title="Eingekaufte anzeigen">🔒</button>
+    <button id="helpButton" class="lockButton" aria-label="Hilfe" title="Hilfe">?</button>
   </div>
   <div class="pill" id="counter">0 / 0</div>
 </div>
@@ -475,7 +476,11 @@ document.querySelector('#toggleHistory').onclick=()=>{
  showDone=!showDone;
  saveMode();
  render();
-}; function move(from,to){
+};
+  document.querySelector('#helpButton').onclick=()=>{
+ alert('Hilfe');
+};
+  function move(from,to){
  if(to<0||to>=items.length)return;
  const [x]=items.splice(from,1);
  items.splice(to,0,x);
