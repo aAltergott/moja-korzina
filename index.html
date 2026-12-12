@@ -195,12 +195,12 @@ input, textarea{
 </div>
 </main>
   <div id="helpPage" hidden style="max-width:620px;margin:0 auto;padding:22px 0 34px">
-  <button id="backFromHelp" class="secondary">← Zurück</button>
+  <button id="backFromHelp" class="secondary" style="position:sticky;top:12px;z-index:200;margin-bottom:12px">← Zurück</button>
   <h2>Hilfe – Einkaufsliste</h2>
   <div id="helpContent" style="line-height:1.55">
   <h3>Willkommen bei deiner Einkaufsliste!</h3>
   <p>Mit dieser App kannst du deine Einkäufe einfach planen und beim Einkaufen bequem abhaken.</p>
-<img src="hilfe-collage.png" alt="Übersicht der Einkaufsliste" style="width:100%;height:auto;border-radius:12px;margin:12px 0">
+<img id="helpCollage" src="hilfe-collage.png" alt="Übersicht der Einkaufsliste" style="width:100%;height:auto;border-radius:12px;margin:12px 0;cursor:zoom-in">
   <h3>1. Die beiden Modi</h3>
   <p><strong>🔓 Bearbeitungsmodus:</strong> Hier kannst du Artikel hinzufügen, suchen, bearbeiten, löschen und sortieren.</p>
   <p><strong>🔒 Einkaufsmodus:</strong> Hier siehst du nur die Artikel, die noch eingekauft werden müssen. Durch Wischen nach rechts markierst du einen Artikel als eingekauft.</p>
@@ -234,6 +234,10 @@ input, textarea{
     Vervielfältigung, Veränderung, Veröffentlichung oder Weitergabe sind ohne vorherige ausdrückliche schriftliche Zustimmung nicht gestattet.
   </p>
 </div>
+</div>
+  <div id="collageViewer" hidden style="position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:12px">
+  <button id="closeCollage" style="position:absolute;top:15px;right:15px;z-index:2;background:white;border:0;border-radius:50%;width:44px;height:44px;font-size:26px">×</button>
+  <img src="hilfe-collage.png" alt="Vergrößerte Einkaufsliste" style="width:100%;height:auto;max-height:100%;object-fit:contain;touch-action:pan-x pan-y pinch-zoom">
 </div>
 <script>
 const KEY='my-basket-items-v1';
@@ -530,6 +534,17 @@ document.querySelector('#toggleHistory').onclick=()=>{
   document.querySelector('#helpButton').onclick=()=>{
  document.querySelector('#helpPage').hidden=false;
  document.querySelector('main').hidden=true;
+};
+  document.querySelector('#helpCollage').onclick=()=>{
+ const viewer=document.querySelector('#collageViewer');
+ viewer.hidden=false;
+ viewer.style.display='flex';
+};
+
+document.querySelector('#closeCollage').onclick=()=>{
+ const viewer=document.querySelector('#collageViewer');
+ viewer.hidden=true;
+ viewer.style.display='none';
 };
   document.querySelector('#backFromHelp').onclick=()=>{
  document.querySelector('#helpPage').hidden=true;
