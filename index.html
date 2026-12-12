@@ -194,6 +194,47 @@ input, textarea{
  <div class="empty" id="historyEmpty">Noch nichts eingekauft.</div>
 </div>
 </main>
+  <div id="helpPage" hidden style="max-width:620px;margin:0 auto;padding:22px 0 34px">
+  <button id="backFromHelp" class="secondary">← Zurück</button>
+  <h2>Hilfe – Einkaufsliste</h2>
+  <div id="helpContent" style="line-height:1.55">
+  <h3>Willkommen bei deiner Einkaufsliste!</h3>
+  <p>Mit dieser App kannst du deine Einkäufe einfach planen und beim Einkaufen bequem abhaken.</p>
+<img src="hilfe-collage.png" alt="Übersicht der Einkaufsliste" style="width:100%;height:auto;border-radius:12px;margin:12px 0">
+  <h3>1. Die beiden Modi</h3>
+  <p><strong>🔓 Bearbeitungsmodus:</strong> Hier kannst du Artikel hinzufügen, suchen, bearbeiten, löschen und sortieren.</p>
+  <p><strong>🔒 Einkaufsmodus:</strong> Hier siehst du nur die Artikel, die noch eingekauft werden müssen. Durch Wischen nach rechts markierst du einen Artikel als eingekauft.</p>
+  <p>Mit der Schaltfläche neben dem Schloss wechselst du zwischen den beiden Modi.</p>
+
+  <h3>2. Artikel hinzufügen</h3>
+  <p>Tippe auf „Artikel hinzufügen“, gib den Artikelnamen und die gewünschte Menge ein und drücke auf „+“.</p>
+
+  <h3>3. Artikel bearbeiten oder löschen</h3>
+  <p>Im Bearbeitungsmodus kannst du mit dem Stiftsymbol den Artikelnamen oder die Menge ändern. Mit „×“ löschst du einen Artikel.</p>
+
+  <h3>4. Artikel sortieren</h3>
+  <p>Mit dem Griffsymbol links neben einem Artikel kannst du ihn an eine andere Position verschieben.</p>
+
+  <h3>5. Artikel suchen</h3>
+  <p>Tippe auf „Artikel suchen“ und gib einen Suchbegriff ein. Wähle den gewünschten Artikel aus. Er wird in der Liste angezeigt und wieder für den Einkauf aktiviert.</p>
+
+  <h3>6. Artikel als eingekauft markieren</h3>
+  <p>Im Einkaufsmodus wischst du den Artikel nach rechts. Er wird als eingekauft markiert und aus der Einkaufsliste ausgeblendet.</p>
+
+  <h3>7. Datensicherung</h3>
+  <p>Mit „Liste sichern“ kannst du deine Einkaufsliste als JSON-Datei speichern. Mit „Liste wiederherstellen“ kannst du eine zuvor gespeicherte Datei laden.</p>
+  <p><strong>Wichtig:</strong> Deine Liste wird auf dem jeweiligen Gerät gespeichert. Sichere deine Daten regelmäßig, besonders bevor du das Gerät wechselst oder die App-Daten löschst.</p>
+
+  <h3>Viel Spaß beim Einkaufen!</h3>
+
+  <hr>
+  <p style="font-size:12px;color:var(--muted)">
+    © 2026 Andreas Altergott. Alle Rechte vorbehalten.
+    Private Nutzung durch Personen, denen der Zugang gewährt wurde, ist erlaubt.
+    Vervielfältigung, Veränderung, Veröffentlichung oder Weitergabe sind ohne vorherige ausdrückliche schriftliche Zustimmung nicht gestattet.
+  </p>
+</div>
+</div>
 <script>
 const KEY='my-basket-items-v1';
 let items=[];
@@ -487,7 +528,12 @@ document.querySelector('#toggleHistory').onclick=()=>{
  render();
 };
   document.querySelector('#helpButton').onclick=()=>{
- alert('Hilfe');
+ document.querySelector('#helpPage').hidden=false;
+ document.querySelector('main').hidden=true;
+};
+  document.querySelector('#backFromHelp').onclick=()=>{
+ document.querySelector('#helpPage').hidden=true;
+ document.querySelector('main').hidden=false;
 };
   function move(from,to){
  if(to<0||to>=items.length)return;
